@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Git Bookmark Sync",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Keeps bookmark folders in sync with JSON files in git repositories, without storing any credentials.",
   "minimum_chrome_version": "116",
   "icons": {

@@ -7,35 +7,35 @@ const $ = (id) => document.getElementById(id);
 
 function say(text, kind = '') {
   $('message').textContent = text;
-  $('message').className = kind;
+  $('message').className = `note ${kind}`;
 }
 
 function showChanges({ added, removed, reordered }) {
   const list = $('changes');
   const item = (sign, label, kind) => {
     const li = document.createElement('li');
-    li.textContent = `${sign} ${label}`;
+    li.textContent = `${sign} ${label}`.trim();
     li.className = kind;
     list.append(li);
   };
-  removed.forEach((label) => item('−', label, 'error'));
-  added.forEach((label) => item('+', label, 'ok'));
-  if (reordered) item('↕', 'Only the order of the bookmarks changed.', '');
+  added.forEach((label) => item('Added:', label, 'added'));
+  removed.forEach((label) => item('Removed:', label, 'removed'));
+  if (reordered) item('', 'You only changed the order of the bookmarks.', '');
 }
 
 async function prepare() {
   const id = new URLSearchParams(location.search).get('id');
   const { config, folders = {} } = await chrome.storage.local.get(['config', 'folders']);
   const stored = config?.sources?.find((s) => s.id === id);
-  if (!stored) throw new Error('This source no longer exists.');
+  if (!stored) throw new Error('This collection no longer exists.');
   const source = { ...SOURCE_DEFAULTS, ...stored };
-  $('title').textContent = `Propose changes to “${source.name}”`;
+  $('title').textContent = `Share your changes to “${source.name}”`;
 
   const target = editUrl(source);
-  if (!target) throw new Error('This source is a plain file URL, not a file in a repository, so there is nowhere to propose changes.');
+  if (!target) throw new Error('This collection is a plain file link, not a file on GitHub or GitLab, so there is nowhere to send changes to.');
 
   const folderId = folders[id]?.id ?? folders[id];
-  if (!folderId) throw new Error('This source has not been synced yet.');
+  if (!folderId) throw new Error('This collection has not been fetched yet.');
   const [folder] = await chrome.bookmarks.getSubTree(folderId);
 
   const remoteText = await fetchBookmarksFile(source);
@@ -45,7 +45,7 @@ async function prepare() {
   const proposed = parseBookmarks(fileText);
 
   if (JSON.stringify(proposed) === JSON.stringify(remote)) {
-    say('Your folder is identical to the repository — nothing to propose.', 'ok');
+    say('Your folder is the same as the team\'s version — there is nothing to share.', 'ok');
     return;
   }
 
@@ -56,7 +56,7 @@ async function prepare() {
   $('go').addEventListener('click', async () => {
     await navigator.clipboard.writeText(fileText);
     await chrome.tabs.create({ url: target });
-    say('Copied. Paste it in the editor tab, commit to a new branch and open the pull request.', 'ok');
+    say('Copied. Paste it in the tab that just opened, save it as a new branch and open the pull request.', 'ok');
   });
 }
 

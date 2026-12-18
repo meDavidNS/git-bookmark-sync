@@ -7,7 +7,16 @@ const message = $('message');
 
 function say(text, kind = '') {
   message.textContent = text;
-  message.className = kind;
+  message.className = `note ${kind}`;
+}
+
+// The interval is a list of friendly choices; keep a saved value that is not on it.
+function showInterval(minutes) {
+  const select = $('intervalMinutes');
+  if (![...select.options].some((o) => Number(o.value) === minutes)) {
+    select.add(new Option(`Every ${minutes} minutes`, String(minutes)));
+  }
+  select.value = String(minutes);
 }
 
 // Every existing bookmark folder a source may live in, as { id, label }.
@@ -63,7 +72,7 @@ function readForm() {
 async function load() {
   await loadFolderChoices();
   const { config } = await chrome.storage.local.get('config');
-  $('intervalMinutes').value = config?.intervalMinutes ?? DEFAULT_INTERVAL;
+  showInterval(Number(config?.intervalMinutes) || DEFAULT_INTERVAL);
   const sources = config?.sources ?? [];
   if (sources.length === 0) addSource({});
   else sources.forEach(addSource);
@@ -89,7 +98,7 @@ $('form').addEventListener('submit', async (event) => {
   if (needed.size > 0) {
     const granted = await chrome.permissions.request({ origins: [...needed] });
     if (!granted) {
-      say('Without access to these hosts the bookmarks files cannot be fetched.', 'error');
+      say('Nothing was saved: without that permission the bookmark files cannot be opened.', 'error');
       return;
     }
   }
@@ -100,8 +109,10 @@ $('form').addEventListener('submit', async (event) => {
   if (unused.length > 0) await chrome.permissions.remove({ origins: unused });
 
   await chrome.storage.local.set({ config });
-  say('Saved. Syncing…');
-  renderStatus(message, await chrome.runtime.sendMessage({ type: 'sync' }));
+  say('Saved. Fetching your bookmarks…');
+  const status = await chrome.runtime.sendMessage({ type: 'sync' });
+  message.className = '';
+  renderStatus(message, status);
 });
 
 load();

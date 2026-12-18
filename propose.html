@@ -2,34 +2,45 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Propose bookmark changes</title>
+    <title>Share your bookmark changes</title>
     <link rel="stylesheet" href="ui.css" />
   </head>
   <body>
-    <main class="options">
-      <h1 id="title">Propose bookmark changes</h1>
-      <div id="message" role="status">Comparing your folder with the repository…</div>
+    <main>
+      <header class="brand">
+        <img src="icons/icon128.png" alt="" />
+        <div>
+          <h1 id="title">Share your changes</h1>
+          <p>Suggest your edits to the team, so everyone gets them.</p>
+        </div>
+      </header>
+
+      <div id="message" class="note" role="status">Comparing your folder with the team's version…</div>
 
       <div id="proposal" hidden>
-        <h2>Your changes</h2>
-        <ul id="changes"></ul>
+        <section class="card">
+          <h2>What you changed</h2>
+          <ul id="changes"></ul>
+        </section>
 
-        <h2>Create the pull request</h2>
-        <p>The extension cannot write to the repository; you create the pull request yourself, in the git host's editor:</p>
-        <ol>
-          <li>Click the button below. It copies the new file and opens the editor.</li>
-          <li>Select everything in the editor and paste.</li>
-          <li>Commit to a <strong>new branch</strong> and open the pull request.</li>
-        </ol>
-        <p>
-          Your folder keeps your edits in the meantime. Once the pull request is merged and the repository matches your
-          folder, syncing resumes by itself.
-        </p>
-        <div class="row">
-          <button id="go">Copy file and open editor</button>
-        </div>
-        <label for="file">New file content</label>
-        <textarea id="file" readonly rows="16" spellcheck="false"></textarea>
+        <section class="card">
+          <h2>Send it to your team</h2>
+          <ol class="steps">
+            <li>Press the button below. We copy your version and open the team's file for editing.</li>
+            <li>Select everything in the editor and paste.</li>
+            <li>Save it as a <strong>new branch</strong> and open a pull request, so your team can take a look.</li>
+          </ol>
+          <p class="note">
+            Your folder stays as you left it. Once your team accepts the change, it starts updating again by itself.
+          </p>
+          <div class="actions">
+            <button id="go" class="primary">Copy and open the file</button>
+          </div>
+          <details>
+            <summary>Show the file</summary>
+            <textarea id="file" readonly rows="16" spellcheck="false" aria-label="New file content"></textarea>
+          </details>
+        </section>
       </div>
     </main>
     <script type="module" src="propose.js"></script>

@@ -15,19 +15,19 @@ function button(label, onClick) {
   return el;
 }
 
-// A source with local edits: propose them to the repository, or drop them.
+// A collection with local edits: share them with the team, or drop them.
 function decorate(line, result) {
   if (result.state !== 'modified') return;
   const source = sources.find((s) => s.id === result.id);
   if (source && editUrl(source)) {
     line.append(
-      button('Propose my changes…', () => {
+      button('Share my changes…', () => {
         chrome.tabs.create({ url: chrome.runtime.getURL(`propose.html?id=${encodeURIComponent(result.id)}`) });
       }),
     );
   }
   line.append(
-    button('Discard my changes and sync', async () => {
+    button('Undo my changes', async () => {
       show(await chrome.runtime.sendMessage({ type: 'discard', id: result.id }));
     }),
   );
@@ -39,7 +39,7 @@ function show(next) {
 
 syncButton.addEventListener('click', async () => {
   syncButton.disabled = true;
-  statusEl.textContent = 'Syncing…';
+  statusEl.replaceChildren(Object.assign(document.createElement('p'), { className: 'note', textContent: 'Checking…' }));
   try {
     show(await chrome.runtime.sendMessage({ type: 'sync' }));
   } finally {

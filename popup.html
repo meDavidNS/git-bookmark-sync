@@ -5,12 +5,17 @@
     <link rel="stylesheet" href="ui.css" />
   </head>
   <body class="popup">
-    <h1>Git Bookmark Sync</h1>
-    <div id="status" role="status">…</div>
-    <div class="row">
-      <button id="sync">Sync now</button>
-      <button id="options">Settings</button>
-    </div>
+    <main>
+      <header class="brand">
+        <img src="icons/icon48.png" alt="" />
+        <h1>Git Bookmark Sync</h1>
+      </header>
+      <div id="status" role="status"></div>
+      <div class="actions">
+        <button id="sync" class="primary">Check now</button>
+        <button id="options">Settings</button>
+      </div>
+    </main>
     <script type="module" src="popup.js"></script>
   </body>
 </html>
