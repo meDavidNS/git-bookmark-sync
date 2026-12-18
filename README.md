@@ -112,3 +112,7 @@ the popup shows where the error is.
 ```sh
 npm test   # node --test, no dependencies
 ```
+
+## Licence
+
+[MIT](LICENSE)
