@@ -1,0 +1,18 @@
+{
+  "bookmarks": [
+    { "title": "Company wiki", "url": "https://wiki.example.com" },
+    {
+      "title": "Engineering",
+      "children": [
+        { "title": "CI", "url": "https://ci.example.com" },
+        {
+          "title": "Environments",
+          "children": [
+            { "title": "UAT", "url": "https://uat.example.com" },
+            { "title": "Production", "url": "https://www.example.com" }
+          ]
+        }
+      ]
+    }
+  ]
+}

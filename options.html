@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Git Bookmark Sync</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main class="options">
+      <h1>Git Bookmark Sync</h1>
+      <p>
+        Each source is one bookmarks file in a git repository, synced into its own folder. Everything inside that
+        folder follows the repository; bookmarks outside it are never touched. If you edit a synced folder, the popup
+        lets you propose the change to the repository or discard it.
+      </p>
+      <form id="form">
+        <div id="sources"></div>
+        <button type="button" id="add">Add source</button>
+
+        <label for="intervalMinutes">Sync every (minutes)</label>
+        <input id="intervalMinutes" type="number" min="5" step="1" />
+
+        <div class="row">
+          <button type="submit">Save and sync</button>
+        </div>
+        <div id="message" role="status"></div>
+      </form>
+    </main>
+
+    <template id="sourceTemplate">
+      <fieldset class="source">
+        <label>Bookmark folder <input class="name" required /></label>
+
+        <label>
+          File URL
+          <input class="url" required placeholder="https://github.com/owner/repo/blob/main/bookmarks.json" />
+        </label>
+        <small>
+          Open the bookmarks file on your git host and paste the address from the address bar. JSON, or the HTML a
+          browser's “Export bookmarks” writes.
+        </small>
+
+        <label class="check">
+          <input class="useSession" type="checkbox" />
+          Private repository: use my browser sign-in for this host
+        </label>
+        <small>
+          No token is stored. The file is fetched as you, so it works exactly as long as you are signed in and have
+          access. Leave off for public files — they are then fetched anonymously.
+        </small>
+
+        <label>
+          Sync into folder (optional)
+          <select class="parentId"></select>
+        </label>
+        <small>
+          The source's folder is created inside this one, and moved there when you change it. Default: the bookmarks
+          bar.
+        </small>
+
+        <div class="row">
+          <button type="button" class="remove">Remove source</button>
+        </div>
+        <small>Removing a source keeps its folder as ordinary bookmarks; it just stops being updated.</small>
+      </fieldset>
+    </template>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

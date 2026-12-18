@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Propose bookmark changes</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main class="options">
+      <h1 id="title">Propose bookmark changes</h1>
+      <div id="message" role="status">Comparing your folder with the repository…</div>
+
+      <div id="proposal" hidden>
+        <h2>Your changes</h2>
+        <ul id="changes"></ul>
+
+        <h2>Create the pull request</h2>
+        <p>The extension cannot write to the repository; you create the pull request yourself, in the git host's editor:</p>
+        <ol>
+          <li>Click the button below. It copies the new file and opens the editor.</li>
+          <li>Select everything in the editor and paste.</li>
+          <li>Commit to a <strong>new branch</strong> and open the pull request.</li>
+        </ol>
+        <p>
+          Your folder keeps your edits in the meantime. Once the pull request is merged and the repository matches your
+          folder, syncing resumes by itself.
+        </p>
+        <div class="row">
+          <button id="go">Copy file and open editor</button>
+        </div>
+        <label for="file">New file content</label>
+        <textarea id="file" readonly rows="16" spellcheck="false"></textarea>
+      </div>
+    </main>
+    <script type="module" src="propose.js"></script>
+  </body>
+</html>
