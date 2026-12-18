@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light dark;
+  --accent: #e4572e;
+  --bg: #faf7f4;
+  --card: #ffffff;
+  --text: #2b2623;
+  --muted: #7a716b;
+  --line: #ebe4de;
+  --soft: #fdeee8;
+  font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #f07a55;
+    --bg: #1d1a18;
+    --card: #282421;
+    --text: #f1ebe6;
+    --muted: #a89e97;
+    --line: #3a3430;
+    --soft: #3a2620;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+header img {
+  width: 64px;
+  height: 64px;
+}
+h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 0;
+}
+.lead {
+  font-size: 20px;
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+h2 {
+  font-size: 24px;
+  margin: 48px 0 12px;
+  scroll-margin-top: 16px;
+}
+h3 {
+  font-size: 18px;
+  margin: 28px 0 8px;
+}
+a {
+  color: var(--accent);
+}
+nav {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 24px;
+}
+nav ol {
+  margin: 0;
+  padding-left: 22px;
+  columns: 2;
+  column-gap: 32px;
+}
+@media (max-width: 560px) {
+  nav ol {
+    columns: 1;
+  }
+}
+img.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px 0;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.tip {
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 20px 0;
+}
+.tip > :first-child {
+  margin-top: 0;
+}
+.tip > :last-child {
+  margin-bottom: 0;
+}
+code,
+pre {
+  font: 14px/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+}
+code {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+pre {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  overflow-x: auto;
+}
+pre code {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+dt {
+  font-weight: 600;
+  margin-top: 16px;
+}
+dd {
+  margin: 4px 0 0;
+}
+footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}

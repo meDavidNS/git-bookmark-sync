@@ -8,6 +8,8 @@ The sync is **one-way**: the repository is the source of truth. Everything insid
 follows the repository; bookmarks outside it are never touched. Edits you make inside a managed folder
 are kept aside until you propose or discard them (see *Proposing changes back*).
 
+User manual: <https://medavidns.github.io/git-bookmark-sync/> (source in `docs/`).
+
 ## Install
 
 1. Open `chrome://extensions` and switch on **Developer mode**.

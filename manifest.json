@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "Git Bookmark Sync",
   "version": "0.7.0",
-  "description": "Keeps bookmark folders in sync with JSON files in git repositories, without storing any credentials.",
+  "homepage_url": "https://medavidns.github.io/git-bookmark-sync/",
+  "description": "Shared team bookmarks from a file on GitHub or GitLab, kept up to date in your browser. No passwords or keys stored.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon16.png",

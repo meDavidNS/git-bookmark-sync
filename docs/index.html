@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Git Bookmark Sync — manual</title>
+    <meta name="description" content="How to use Git Bookmark Sync: shared team bookmarks from a file on GitHub or GitLab, kept up to date in your browser." />
+    <link rel="icon" href="images/icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="images/icon.png" alt="" />
+        <h1>Git Bookmark Sync</h1>
+      </header>
+      <p class="lead">
+        Your team keeps one bookmark file on GitHub or GitLab. This Chrome extension turns it into a folder in your
+        bookmarks and keeps it up to date.
+      </p>
+
+      <nav aria-label="Contents">
+        <ol>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#add">Add your team's bookmarks</a></li>
+          <li><a href="#private">Private files</a></li>
+          <li><a href="#updates">Staying up to date</a></li>
+          <li><a href="#share">Share your own changes</a></li>
+          <li><a href="#file">Set up a bookmark file</a></li>
+          <li><a href="#trouble">If something goes wrong</a></li>
+          <li><a href="#privacy">Privacy and safety</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="install">1. Install</h2>
+      <p>
+        Add Git Bookmark Sync to Chrome from the Chrome Web Store. To keep it within reach, click the puzzle-piece
+        icon in Chrome's toolbar and pin the extension.
+      </p>
+      <div class="tip">
+        <p>
+          <strong>Not in the store yet, or want to try the latest version?</strong> Download the code, open
+          <code>chrome://extensions</code>, switch on <em>Developer mode</em>, choose <em>Load unpacked</em> and pick
+          the folder.
+        </p>
+      </div>
+
+      <h2 id="add">2. Add your team's bookmarks</h2>
+      <p>A set of shared bookmarks is called a <strong>collection</strong>. You can add one for every team you are in.</p>
+      <ol>
+        <li>Open your team's bookmark file on GitHub or GitLab and copy the link from the address bar.</li>
+        <li>Click the extension's icon and choose <strong>Settings</strong>.</li>
+        <li>Give the collection a <strong>name</strong>. A folder with that name will appear in your bookmarks.</li>
+        <li>Paste the link under <strong>Link to the bookmark file</strong>.</li>
+        <li>Press <strong>Save</strong>. Chrome asks whether the extension may open that site; choose <em>Allow</em>.</li>
+      </ol>
+      <img class="shot" src="images/1-settings.png" alt="The settings page with one collection: a name, the link to the bookmark file and the option 'This file is private'." />
+      <p>A moment later the folder shows up on your bookmarks bar, filled with your team's links.</p>
+
+      <h3>Choosing where the folder goes</h3>
+      <p>
+        Under <strong>More options</strong> you can pick any of your own bookmark folders, and the collection's folder
+        is placed inside it. You can also simply drag the folder somewhere else; it stays where you put it.
+      </p>
+
+      <h3>More than one team</h3>
+      <p>
+        Press <strong>+ Add another collection</strong> for each extra team. Every collection gets its own folder, and
+        one that has a problem does not hold up the others.
+      </p>
+
+      <h2 id="private">3. Private files</h2>
+      <p>
+        If only your team can see the file, tick <strong>This file is private</strong>. The extension then opens the
+        file the way you would: with the sign-in you already have in this browser.
+      </p>
+      <ul>
+        <li>You never enter a password, token or key, and none is saved.</li>
+        <li>You need to be signed in to GitHub or GitLab in Chrome, with an account that can see the file.</li>
+        <li>If you sign out or lose access, the folder simply stops updating until you are back in.</li>
+      </ul>
+      <p>For files that anyone can see, leave the box unticked.</p>
+
+      <h2 id="updates">4. Staying up to date</h2>
+      <p>
+        The extension checks for updates by itself: when Chrome starts, and then as often as you chose in Settings
+        (from every 15 minutes to once a day). To check right away, click the icon and press <strong>Check now</strong>.
+      </p>
+      <img class="shot" src="images/2-popup.png" alt="The popup with three collections. One is on hold because the folder was changed; two are up to date." />
+      <p>The dot in front of each collection tells you how it is doing:</p>
+      <ul>
+        <li><strong>Green</strong> — up to date.</li>
+        <li><strong>Amber</strong> — you changed this folder yourself. See the next chapter.</li>
+        <li><strong>Red</strong> — it could not be updated. The message says why.</li>
+      </ul>
+      <p>
+        Only the folders the extension made are ever changed. The rest of your bookmarks are never touched. If you
+        remove a collection in Settings, its folder stays as ordinary bookmarks and just stops updating.
+      </p>
+
+      <h2 id="share">5. Share your own changes</h2>
+      <p>
+        Found a link the whole team should have? Just add it to the folder, or rename, move or remove bookmarks in it,
+        the way you always do.
+      </p>
+      <p>
+        The extension notices within a few seconds. The icon shows a small <strong>±</strong>, and that folder is put
+        <strong>on hold</strong> so your changes are not lost. In the popup you now have two choices:
+      </p>
+      <dl>
+        <dt>Share my changes…</dt>
+        <dd>
+          Opens a page that lists what you added and removed. Press <strong>Copy and open the file</strong>: your
+          version is copied and the team's file opens for editing on GitHub or GitLab. Select everything there, paste,
+          save it as a <em>new branch</em> and open a pull request. Your team reviews it like any other change.
+        </dd>
+        <dt>Undo my changes</dt>
+        <dd>Puts the folder back to the team's version.</dd>
+      </dl>
+      <img class="shot" src="images/3-share.png" alt="The page for sharing changes: one bookmark added, one removed, and three steps to send it to the team." />
+      <p>
+        Once your team accepts the change, your folder and the team's file are the same again and updating resumes by
+        itself. If a teammate changed the file in the meantime, the popup tells you. Choose <strong>Share my
+        changes…</strong> again to compare with the newest version, or undo yours.
+      </p>
+      <div class="tip">
+        <p>
+          The extension never changes anything on GitHub or GitLab itself. You always make the pull request, with your
+          own account.
+        </p>
+      </div>
+
+      <h2 id="file">6. Set up a bookmark file for your team</h2>
+      <p>One person does this once. Put a file in a repository your team can reach, in either of two forms.</p>
+
+      <h3>Start from your browser's bookmarks</h3>
+      <p>
+        In Chrome, open the bookmark manager, choose <em>Export bookmarks</em> and add the resulting
+        <code>.html</code> file to the repository. Every browser can make and read this file. Dates and icons in it
+        are ignored.
+      </p>
+      <p>
+        Chrome wraps what was on your bar in a folder called "Bookmarks bar". Your teammates will get that folder too,
+        unless you take the wrapper out of the file.
+      </p>
+
+      <h3>Or write a small JSON file</h3>
+      <p>Easier to read and to review. Something with <code>children</code> is a folder; something with a <code>url</code> is a bookmark.</p>
+      <pre><code>{
+  "bookmarks": [
+    { "title": "Company wiki", "url": "https://wiki.example.com" },
+    {
+      "title": "Engineering",
+      "children": [
+        { "title": "CI", "url": "https://ci.example.com" }
+      ]
+    }
+  ]
+}</code></pre>
+      <p>
+        Then send your teammates the link to the file. To change the bookmarks for everyone, change the file, by hand
+        or with <a href="#share">Share my changes…</a>.
+      </p>
+
+      <h2 id="trouble">7. If something goes wrong</h2>
+      <dl>
+        <dt>"…answered 404" or "returned a web page instead of the file"</dt>
+        <dd>
+          The file could not be opened. Check the link by opening it in a tab. If the file is private, tick
+          <strong>This file is private</strong> and make sure you are signed in to that site in Chrome, with the right
+          account.
+        </dd>
+        <dt>A message that names a bookmark, such as "bookmarks[2] (Docs): …"</dt>
+        <dd>
+          Something in the file is not right: a bookmark without a link, or a link that could run code (such as a
+          "javascript:" bookmarklet, which is refused for safety). Fix that entry in the file. Until then your folder
+          stays as it was.
+        </dd>
+        <dt>"The folder chosen to sync into no longer exists"</dt>
+        <dd>The folder you picked under <strong>More options</strong> was deleted. Pick another one in Settings.</dd>
+        <dt>A folder is on hold and I did not mean to change it</dt>
+        <dd>Open the popup and press <strong>Undo my changes</strong>.</dd>
+        <dt>I deleted the folder by accident</dt>
+        <dd>Press <strong>Check now</strong>. It is made again.</dd>
+      </dl>
+
+      <h2 id="privacy">8. Privacy and safety</h2>
+      <ul>
+        <li>No passwords, tokens or keys are asked for or stored.</li>
+        <li>The extension only gets access to the sites your bookmark files are on, when you add them, and gives it back when you remove them.</li>
+        <li>It only reads the file. It never writes to GitHub or GitLab.</li>
+        <li>Nothing is sent to us or anyone else. There is no tracking and no account.</li>
+      </ul>
+      <p>The full text is in the <a href="privacy.html">privacy policy</a>.</p>
+
+      <footer>Git Bookmark Sync · <a href="privacy.html">Privacy policy</a></footer>
+    </main>
+  </body>
+</html>
