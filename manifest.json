@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Git Bookmark Sync",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "homepage_url": "https://medavidns.github.io/git-bookmark-sync/",
   "description": "Shared team bookmarks from a file on GitHub or GitLab, kept up to date in your browser. No passwords or keys stored.",
   "minimum_chrome_version": "116",
