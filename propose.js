@@ -32,7 +32,7 @@ async function prepare() {
   $('title').textContent = `Share your changes to “${source.name}”`;
 
   const target = editUrl(source);
-  if (!target) throw new Error('This collection is a plain file link, not a file on GitHub or GitLab, so there is nowhere to send changes to.');
+  if (!target) throw new Error('This collection is a plain file link, so there is nowhere to send changes to yet. In Settings, under “More options”, fill in where changes can be suggested.');
 
   const folderId = folders[id]?.id ?? folders[id];
   if (!folderId) throw new Error('This collection has not been fetched yet.');

@@ -1,4 +1,4 @@
-import { DEFAULT_INTERVAL, MIN_INTERVAL, SOURCE_DEFAULTS, fileRequest } from './lib/source.js';
+import { DEFAULT_INTERVAL, MIN_INTERVAL, SOURCE_DEFAULTS, editUrl, fileRequest } from './lib/source.js';
 import { renderStatus } from './status.js';
 
 const $ = (id) => document.getElementById(id);
@@ -47,6 +47,7 @@ function addSource(source) {
   card.querySelector('.name').value = values.name;
   card.querySelector('.url').value = values.url;
   card.querySelector('.useSession').checked = values.useSession;
+  card.querySelector('.editLink').value = values.editLink;
 
   const parent = card.querySelector('.parentId');
   for (const { id, label } of folderChoices) parent.add(new Option(label, id));
@@ -64,6 +65,7 @@ function readForm() {
     url: card.querySelector('.url').value.trim(),
     useSession: card.querySelector('.useSession').checked,
     parentId: card.querySelector('.parentId').value,
+    editLink: card.querySelector('.editLink').value.trim(),
   }));
   const intervalMinutes = Math.max(MIN_INTERVAL, Number($('intervalMinutes').value) || DEFAULT_INTERVAL);
   return { sources, intervalMinutes };
@@ -87,6 +89,9 @@ $('form').addEventListener('submit', async (event) => {
   const needed = new Set();
   try {
     for (const source of config.sources) {
+      if (source.editLink && !editUrl(source)) {
+        throw new Error(`“${source.name}”: the link for suggesting changes must start with https://`);
+      }
       for (const origin of fileRequest(source).origins) needed.add(origin);
     }
   } catch (e) {

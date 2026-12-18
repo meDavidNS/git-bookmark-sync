@@ -288,3 +288,20 @@ test('diffTrees tells a pure reorder from no change, and counts duplicates', () 
   assert.deepEqual(diffTrees([A, B], [A, B]), { added: [], removed: [], reordered: false });
   assert.deepEqual(diffTrees([A], [A, A]).added, ['A — https://a.example/']);
 });
+
+test('an edit link says where to suggest changes for a file served elsewhere', () => {
+  const internal = 'https://bookmarks.intranet.example/aws.json';
+  assert.equal(editUrl({ url: internal }), null);
+  assert.equal(
+    editUrl({ url: internal, editLink: ' https://github.com/o/r/blob/main/bookmarks/aws.json ' }),
+    'https://github.com/o/r/edit/main/bookmarks/aws.json',
+  );
+  // It wins over the file link, and a link in another form is opened as it is.
+  assert.equal(
+    editUrl({ url: 'https://github.com/a/b/blob/main/x.json', editLink: 'https://gitlab.example/g/p/-/blob/main/x.json' }),
+    'https://gitlab.example/g/p/-/edit/main/x.json',
+  );
+  assert.equal(editUrl({ url: internal, editLink: 'https://wiki.example/how-to-change-bookmarks' }), 'https://wiki.example/how-to-change-bookmarks');
+  assert.equal(editUrl({ url: internal, editLink: 'http://github.com/o/r/blob/main/x.json' }), null);
+  assert.equal(editUrl({ url: internal, editLink: 'not a link' }), null);
+});

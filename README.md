@@ -23,6 +23,7 @@ User manual: <https://medavidns.github.io/git-bookmark-sync/> (source in `docs/`
 | Name | name of the managed folder for this collection |
 | Link to the bookmark file | the bookmarks file as your git host shows it — open the file and copy the address bar. `…/blob/…` page URLs (GitHub, GitLab) are turned into the raw file URL; any other `https://` URL is fetched as is |
 | This file is private | off: fetched anonymously. On: fetched with the sign-in this browser already has for that host |
+| Where can changes be suggested? (under *More options*) | only for a file that is served from somewhere other than its repository (for example an internal site): the file's page on GitHub or GitLab, so *Share my changes…* knows what to open |
 | Where should the folder go? (under *More options*) | any existing bookmark folder; the collection's folder is created inside it. Default: the bookmarks bar. Changing it moves the folder |
 
 One interval applies to all collections (15 minutes to once a day). The settings call a source a
@@ -56,8 +57,9 @@ bookmarks, so the actions live in the popup.)
 - **Share my changes…** shows what you added and removed compared with the repository, copies
   the new file and opens the git host's own editor for it. You paste, commit to a new branch and
   open the pull request there — as yourself, with the host's normal review rules. The extension
-  never writes to a repository and holds no credentials. Offered only when the source is a file in
-  a repository (a `…/blob/…` or `…/raw/…` URL).
+  never writes to a repository and holds no credentials. Offered when the collection's link is a
+  file in a repository (a `…/blob/…` or `…/raw/…` URL), or when *Where can changes be suggested?*
+  is filled in.
 - **Undo my changes** puts the folder back to what the repository says.
 
 Syncing resumes by itself once the repository matches your folder — normally when your pull

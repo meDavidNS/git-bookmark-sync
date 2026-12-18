@@ -34,14 +34,22 @@
 
       <h2 id="install">1. Install</h2>
       <p>
-        Add Git Bookmark Sync to Chrome from the Chrome Web Store. To keep it within reach, click the puzzle-piece
-        icon in Chrome's toolbar and pin the extension.
+        Git Bookmark Sync is not in the Chrome Web Store yet. Until it is, install it from a download:
       </p>
+      <ol>
+        <li>
+          <a href="https://github.com/meDavidNS/git-bookmark-sync/archive/refs/heads/main.zip"><strong>Download the extension</strong></a>
+          (a zip file) and unpack it. Put the folder somewhere it can stay; Chrome keeps using it.
+        </li>
+        <li>Open <code>chrome://extensions</code> in Chrome and switch on <em>Developer mode</em> at the top right.</li>
+        <li>Choose <em>Load unpacked</em> and pick the unpacked folder, <code>git-bookmark-sync-main</code>.</li>
+        <li>To keep it within reach, click the puzzle-piece icon in Chrome's toolbar and pin the extension.</li>
+      </ol>
       <div class="tip">
         <p>
-          <strong>Not in the store yet, or want to try the latest version?</strong> Download the code, open
-          <code>chrome://extensions</code>, switch on <em>Developer mode</em>, choose <em>Load unpacked</em> and pick
-          the folder.
+          <strong>Updating later?</strong> Download it again, replace the contents of the folder, and press the
+          reload arrow on the extension's card in <code>chrome://extensions</code>. Your settings are kept as long as
+          you do not remove the extension.
         </p>
       </div>
 
@@ -61,6 +69,14 @@
       <p>
         Under <strong>More options</strong> you can pick any of your own bookmark folders, and the collection's folder
         is placed inside it. You can also simply drag the folder somewhere else; it stays where you put it.
+      </p>
+
+      <h3>Files your team serves from its own site</h3>
+      <p>
+        Some teams publish the bookmark file on an internal site instead of pointing at GitHub or GitLab directly. Use
+        that link as the bookmark file, and under <strong>More options</strong> fill in
+        <strong>Where can changes be suggested?</strong> with the file's page on GitHub or GitLab. That is what
+        <a href="#share">Share my changes…</a> opens.
       </p>
 
       <h3>More than one team</h3>
